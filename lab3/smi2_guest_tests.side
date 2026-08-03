@@ -1,0 +1,1485 @@
+{
+  "id": "7fcfcfb8-ebc9-4ee8-a5a0-1ff475211470",
+  "version": "3.0",
+  "name": "SMI2 Guest and Auth E2E Use Cases",
+  "url": "https://smi2.ru",
+  "urls": [
+    "https://smi2.ru",
+    "https://smi2.net"
+  ],
+  "plugins": [],
+  "suites": [
+    {
+      "id": "df3cdde0-c975-4b7a-9f4c-85afa5748e0a",
+      "name": "SMI2 E2E suite",
+      "parallel": false,
+      "persistSession": true,
+      "tests": [
+        "b7ffdbef-0ee4-442c-a4ef-d1145b0f8e01",
+        "8f09fe30-b63f-4b6c-89da-b82d3016d9aa",
+        "bcfc34ef-5574-4a09-89f7-52d9eec0f601",
+        "acd3cb27-5225-47ae-9652-0a2b5ac93d9b",
+        "c4ee4309-3876-4c16-bfe1-ec064491b355",
+        "2f3a9e65-3d20-4a91-a62a-2c493ad64f82",
+        "619ebcf7-58d6-407c-a986-f6f886738f41",
+        "a9474ec5-d8b2-4de0-8f0f-50929367e69c",
+        "8c8ea9f9-77f4-4018-a931-21b2259cb00e",
+        "495281dc-cb59-4c2f-908f-9104007d5886",
+        "72ef1875-1146-4ba2-b23c-13195212ebd9",
+        "c30861a6-8f75-4707-bdca-9318f8ca70cf",
+        "b31253da-3c8c-47a6-898d-a29d68c463a3"
+      ],
+      "timeout": 30000
+    }
+  ],
+  "tests": [
+    {
+      "id": "b7ffdbef-0ee4-442c-a4ef-d1145b0f8e01",
+      "name": "UC01_FIRST_VISIT_READ_MAIN_PAGE",
+      "commands": [
+        {
+          "id": "ad85f77a-90eb-4ea2-a6bf-6ee72dd07001",
+          "comment": "Гость впервые открывает главную страницу.",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ca6eab46-a377-4194-95b5-b75546a0cff0",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x768",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "923fddc4-db2f-4a30-8cb7-d6add372c34e",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//img[@alt='logo']/ancestor::a",
+          "targets": [
+            [
+              "xpath=//img[@alt='logo']/ancestor::a",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "6dbdb4c4-3e8b-4fcf-9eaf-f398ad255908",
+          "comment": "Гость принимает cookies, чтобы баннер не мешал работе с сайтом.",
+          "command": "click",
+          "target": "xpath=//button[normalize-space()='Принять']",
+          "targets": [
+            [
+              "xpath=//button[normalize-space()='Принять']",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "f02d9c3b-ea12-4f88-ae87-99c33d24ee11",
+          "comment": "",
+          "command": "pause",
+          "target": "800",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f4f3d50f-3410-4a95-a281-7dccf85392d6",
+          "comment": "Гость видит активную главную рубрику.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//a[.//span[normalize-space()='Главное'] and contains(@style,'background-color')]",
+          "targets": [
+            [
+              "xpath=//a[.//span[normalize-space()='Главное'] and contains(@style,'background-color')]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "777f44fc-e9c8-40bb-96a1-32fd5cd7092b",
+          "comment": "Гость видит дату, курсы и ленту новостей.",
+          "command": "assertElementPresent",
+          "target": "xpath=//section[@data-sentry-component='InfoLine']//time",
+          "targets": [
+            [
+              "xpath=//section[@data-sentry-component='InfoLine']//time",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "fecc2e97-70b9-44dc-a55a-7e0d5d4f12c8",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//section[@data-sentry-component='Finam']//li",
+          "targets": [
+            [
+              "xpath=//section[@data-sentry-component='Finam']//li",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "03cfaa76-902f-49dd-8bec-7cf611563926",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[@data-sentry-component='ArticlesFeed']",
+          "targets": [
+            [
+              "xpath=//*[@data-sentry-component='ArticlesFeed']",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "832b6298-75a5-402a-a5f0-14afdc5ef46e",
+          "comment": "В ленте есть хотя бы одна новость.",
+          "command": "assertElementPresent",
+          "target": "xpath=(//*[@data-sentry-component='NewsItem'])[1]",
+          "targets": [
+            [
+              "xpath=(//*[@data-sentry-component='NewsItem'])[1]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "8f09fe30-b63f-4b6c-89da-b82d3016d9aa",
+      "name": "UC02_SEARCH_NEWS_BY_QUERY",
+      "commands": [
+        {
+          "id": "045b697b-f40c-44e3-89d1-385935f4e219",
+          "comment": "Гость ищет новости по интересующей теме.",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8a69e229-b7cd-488d-a894-ee154c72908f",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//input[@placeholder='Поиск']",
+          "targets": [
+            [
+              "xpath=//input[@placeholder='Поиск']",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "f68bfd45-2aca-4242-8a92-7b6420056ff1",
+          "comment": "",
+          "command": "type",
+          "target": "xpath=//input[@placeholder='Поиск']",
+          "targets": [
+            [
+              "xpath=//input[@placeholder='Поиск']",
+              "xpath"
+            ]
+          ],
+          "value": "Иран"
+        },
+        {
+          "id": "48a14681-a3b9-4fa5-9819-33164632ef31",
+          "comment": "Проверяем, что запрос введен.",
+          "command": "assertValue",
+          "target": "xpath=//input[@placeholder='Поиск']",
+          "targets": [
+            [
+              "xpath=//input[@placeholder='Поиск']",
+              "xpath"
+            ]
+          ],
+          "value": "Иран"
+        },
+        {
+          "id": "b504aa14-35f7-4b63-bdb0-d78d23e540b53",
+          "comment": "Запускаем поиск.",
+          "command": "click",
+          "target": "xpath=//form[.//input[@placeholder='Поиск']]//button",
+          "targets": [
+            [
+              "xpath=//form[.//input[@placeholder='Поиск']]//button",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "32b6c8b1-4a1e-4dff-8d71-5f22a5d169de",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "31a0f2de-a6ee-4540-8a80-f1cb0de843c2",
+          "comment": "Страница поиска сообщает, что новости найдены.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[contains(.,'найдено') or contains(.,'Найдено') or contains(.,'найдено более')]",
+          "targets": [
+            [
+              "xpath=//*[contains(.,'найдено') or contains(.,'Найдено') or contains(.,'найдено более')]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "6d71f8f6-dafd-49c0-b0fd-8b6e5ef5a7f4",
+          "comment": "В результатах есть материалы по запросу.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[contains(.,'Иран') or contains(.,'иран')]",
+          "targets": [
+            [
+              "xpath=//*[contains(.,'Иран') or contains(.,'иран')]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "bcfc34ef-5574-4a09-89f7-52d9eec0f601",
+      "name": "UC03_NAVIGATE_CATEGORY_AND_TAG",
+      "commands": [
+        {
+          "id": "93cf74a2-a28f-4e90-b424-40100caaaf62",
+          "comment": "Гость переходит по тематической рубрике.",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f7dad49b-7cb5-4a78-915d-4fcf48a90338",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//a[.//span[normalize-space()='Спорт']]",
+          "targets": [
+            [
+              "xpath=//a[.//span[normalize-space()='Спорт']]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "cae2ca8f-6eb1-44aa-9ed9-bec4632763c8",
+          "comment": "",
+          "command": "pause",
+          "target": "1200",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d5f88a0c-af4e-493c-a816-c5d8d664b7d4",
+          "comment": "Рубрика Спорт стала активной.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//a[.//span[normalize-space()='Спорт'] and contains(@style,'background-color')]",
+          "targets": [
+            [
+              "xpath=//a[.//span[normalize-space()='Спорт'] and contains(@style,'background-color')]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "a17e4af2-e0a7-4f49-868a-ac83e3c2e8f2",
+          "comment": "Гость возвращается на главную.",
+          "command": "click",
+          "target": "xpath=//img[@alt='logo']/ancestor::a",
+          "targets": [
+            [
+              "xpath=//img[@alt='logo']/ancestor::a",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "be7ed335-72e9-4a03-bc2a-e0ca53c863f0",
+          "comment": "",
+          "command": "pause",
+          "target": "1200",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4752abdc-c7c3-4b6e-9512-d4cdb246d66b",
+          "comment": "Гость выбирает популярный тег Иран.",
+          "command": "waitForElementVisible",
+          "target": "xpath=(//a[contains(@href,'/tag/907')])[last()]",
+          "targets": [
+            [
+              "xpath=(//a[contains(@href,'/tag/907')])[last()]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "fdc78ccf-aa14-45f0-865b-68944de685cd",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=(//a[contains(@href,'/tag/907')])[last()]",
+          "targets": [
+            [
+              "xpath=(//a[contains(@href,'/tag/907')])[last()]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "8bf942d0-c408-4ff0-9525-f5635eaaf00a",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b11d96d6-c3d8-41c8-a9a2-dbbfe8f6101f",
+          "comment": "Открылась страница тега Иран.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[normalize-space()='Иран']",
+          "targets": [
+            [
+              "xpath=//*[normalize-space()='Иран']",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "d36ee7cf-0c3f-44aa-9909-242ff484556e",
+          "comment": "На странице тега отображается новостная лента с внешними новостями.",
+          "command": "waitForElementVisible",
+          "target": "xpath=(//a[contains(@href,'/newdata/news')])[1]",
+          "targets": [
+            [
+              "xpath=(//a[contains(@href,'/newdata/news')])[1]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "acd3cb27-5225-47ae-9652-0a2b5ac93d9b",
+      "name": "UC04_FILTER_NEWS_SOURCES_MODAL",
+      "commands": [
+        {
+          "id": "aa12af6c-395a-4f86-ac38-e0c2318395ac",
+          "comment": "Гость открывает окно источников и ищет конкретное СМИ.",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a6fe64fb-4d2d-45b1-a00f-c32ee066d51d",
+          "comment": "Открываем фильтр источников.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//button[.//span[normalize-space()='Источники']]",
+          "targets": [
+            [
+              "xpath=//button[.//span[normalize-space()='Источники']]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "0069241b-605d-49bb-a5a3-4b13eb35d2f2",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[.//span[normalize-space()='Источники']]",
+          "targets": [
+            [
+              "xpath=//button[.//span[normalize-space()='Источники']]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "e062654e-8476-48d5-9e58-ee74d73cfa47",
+          "comment": "",
+          "command": "pause",
+          "target": "800",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2d622e21-f6c4-4b8d-8d96-b0ec1917a80b",
+          "comment": "Открылась панель источников с поиском.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//input[contains(@placeholder,'источникам')]",
+          "targets": [
+            [
+              "xpath=//input[contains(@placeholder,'источникам')]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "3a8bffb9-85d5-4f47-9368-a8780b9dd5e5",
+          "comment": "Гость ищет источник ТАСС.",
+          "command": "type",
+          "target": "xpath=//input[contains(@placeholder,'источникам')]",
+          "targets": [
+            [
+              "xpath=//input[contains(@placeholder,'источникам')]",
+              "xpath"
+            ]
+          ],
+          "value": "ТАСС"
+        },
+        {
+          "id": "50ea1215-c78c-4721-9ea8-c34bb9744596",
+          "comment": "Поле поиска содержит введенный запрос.",
+          "command": "assertValue",
+          "target": "xpath=//input[contains(@placeholder,'источникам')]",
+          "targets": [
+            [
+              "xpath=//input[contains(@placeholder,'источникам')]",
+              "xpath"
+            ]
+          ],
+          "value": "ТАСС"
+        },
+        {
+          "id": "92ca4f3e-9ce7-482f-af08-a95ea059e8fd",
+          "comment": "В результатах фильтрации найден источник ТАСС.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[normalize-space()='ТАСС' or normalize-space()='tass.ru']",
+          "targets": [
+            [
+              "xpath=//*[normalize-space()='ТАСС' or normalize-space()='tass.ru']",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "bb06e9ea-7ffb-47ee-9f4f-12842bfb4a37",
+          "comment": "Гость отключает найденный источник.",
+          "command": "click",
+          "target": "xpath=//*[normalize-space()='ТАСС']/ancestor::*[@data-sentry-component='SourceComponent']//*[contains(@class,'sourceToggleOn') or contains(@class,'sourceToggleOff')]",
+          "targets": [
+            [
+              "xpath=//*[normalize-space()='ТАСС']/ancestor::*[@data-sentry-component='SourceComponent']//*[contains(@class,'sourceToggleOn') or contains(@class,'sourceToggleOff')]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "2d3f54eb-a037-47d8-a903-a9de72e0f7df",
+          "comment": "",
+          "command": "pause",
+          "target": "800",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "709d8c28-8c6d-4843-82dc-203a082b474b",
+          "comment": "Переключатель источника перешел в выключенное состояние.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[normalize-space()='ТАСС']/ancestor::*[@data-sentry-component='SourceComponent']//*[contains(@class,'sourceToggleOff')]",
+          "targets": [
+            [
+              "xpath=//*[normalize-space()='ТАСС']/ancestor::*[@data-sentry-component='SourceComponent']//*[contains(@class,'sourceToggleOff')]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "b177eac9-c7ad-4e99-813f-4907700048f9",
+          "comment": "Сверху отображается счетчик всех источников.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//button[contains(normalize-space(.),'все')][.//span[string-length(normalize-space()) > 0]]",
+          "targets": [
+            [
+              "xpath=//button[contains(normalize-space(.),'все')][.//span[string-length(normalize-space()) > 0]]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "f1ddca88-6865-409e-a9ac-cc94f1bb04c0",
+          "comment": "Счетчик выключенных источников изменился с 0 на ненулевое значение.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//button[contains(normalize-space(.),'выключено')][.//span[not(normalize-space()='0')]]",
+          "targets": [
+            [
+              "xpath=//button[contains(normalize-space(.),'выключено')][.//span[not(normalize-space()='0')]]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "a1f6f0a4-9b4a-4d2f-b781-c37f7636ad6a",
+          "comment": "Гость открывает список выключенных источников.",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.),'выключено')]",
+          "targets": [
+            [
+              "xpath=//button[contains(normalize-space(.),'выключено')]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "c5fb2781-0ed0-4e73-b67b-b92ed3eb6356",
+          "comment": "Отключенный ТАСС отображается в списке выключенных источников.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[normalize-space()='ТАСС' and ancestor::*[@data-sentry-component='SourceComponent']]",
+          "targets": [
+            [
+              "xpath=//*[normalize-space()='ТАСС' and ancestor::*[@data-sentry-component='SourceComponent']]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "c4ee4309-3876-4c16-bfe1-ec064491b355",
+      "name": "UC05_OPEN_NEWS_AND_CHECK_EXTERNAL_REDIRECT",
+      "commands": [
+        {
+          "id": "830c8cda-05fc-4d8a-919c-4f17d745b073",
+          "comment": "Гость открывает новость из главной ленты.",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a8e3907d-d198-44dd-870f-81750f1492ad",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=(//a[contains(@href,'/newdata/news')])[1]",
+          "targets": [
+            [
+              "xpath=(//a[contains(@href,'/newdata/news')])[1]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "26af1192-4c83-4a4a-aabf-63609db674d2",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=(//a[contains(@href,'/newdata/news')])[1]",
+          "targets": [
+            [
+              "xpath=(//a[contains(@href,'/newdata/news')])[1]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "8cf3d6d0-28d6-4393-9caf-df88bca2b6c0",
+          "comment": "",
+          "command": "pause",
+          "target": "5000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f01cd5bb-a966-4541-a224-732af1749143",
+          "comment": "После клика по новости сайт уходит с интерфейса СМИ2 на внешний материал.",
+          "command": "waitForElementNotVisible",
+          "target": "xpath=//img[@alt='logo']/ancestor::a",
+          "targets": [
+            [
+              "xpath=//img[@alt='logo']/ancestor::a",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "2f3a9e65-3d20-4a91-a62a-2c493ad64f82",
+      "name": "AU01_LOGIN_TO_DASHBOARD",
+      "commands": [
+        {
+          "id": "0f0b1e99-1b48-43fc-aac0-d8203703f18a",
+          "comment": "Авторизованный пользователь открывает форму входа.",
+          "command": "open",
+          "target": "https://smi2.net/dashboard/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b1e6ebae-38be-4b6a-8885-40a0717caa5d",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x768",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b33e1ff5-479d-4b51-a8c5-d6760cf4a525",
+          "comment": "Форма входа загрузилась.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//form[@name='loginForm']//input[@name='email' or @placeholder='E-mail']",
+          "targets": [
+            [
+              "xpath=//form[@name='loginForm']//input[@name='email' or @placeholder='E-mail']",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "0cfccfdd-8f1f-41cb-bf94-fb292a2fe735",
+          "comment": "Вводим e-mail.",
+          "command": "type",
+          "target": "xpath=//form[@name='loginForm']//input[@name='email' or @placeholder='E-mail']",
+          "targets": [
+            [
+              "xpath=//form[@name='loginForm']//input[@name='email' or @placeholder='E-mail']",
+              "xpath"
+            ]
+          ],
+          "value": "viantqvian@gmail.com"
+        },
+        {
+          "id": "28b44e4e-d072-4195-b9cc-8b1fe0e40db1",
+          "comment": "Вводим пароль.",
+          "command": "type",
+          "target": "xpath=//form[@name='loginForm']//input[@name='password' or @placeholder='Пароль']",
+          "targets": [
+            [
+              "xpath=//form[@name='loginForm']//input[@name='password' or @placeholder='Пароль']",
+              "xpath"
+            ]
+          ],
+          "value": "6xY63KE965"
+        },
+        {
+          "id": "12d022c3-6847-4c79-8452-6ed6c651a92c",
+          "comment": "Проверяем, что e-mail реально введен.",
+          "command": "assertValue",
+          "target": "xpath=//form[@name='loginForm']//input[@name='email' or @placeholder='E-mail']",
+          "targets": [
+            [
+              "xpath=//form[@name='loginForm']//input[@name='email' or @placeholder='E-mail']",
+              "xpath"
+            ]
+          ],
+          "value": "viantqvian@gmail.com"
+        },
+        {
+          "id": "6453e18d-8fd9-4c23-a44e-d85497d57476",
+          "comment": "Отправляем форму входа.",
+          "command": "click",
+          "target": "xpath=//form[@name='loginForm']//button[.//span[normalize-space()='Войти']]",
+          "targets": [
+            [
+              "xpath=//form[@name='loginForm']//button[.//span[normalize-space()='Войти']]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "07f39c9f-7ebb-493c-b770-bd299a0cf0ee",
+          "comment": "",
+          "command": "pause",
+          "target": "4000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2d089fc6-b697-4b99-a021-c07991fcd2a8",
+          "comment": "После входа отображается кабинет с разделом Мой доход.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//a[contains(@href,'/dashboard/earnings')][contains(normalize-space(.),'Мой доход')]",
+          "targets": [
+            [
+              "xpath=//a[contains(@href,'/dashboard/earnings')][contains(normalize-space(.),'Мой доход')]",
+              "xpath"
+            ]
+          ],
+          "value": "15000"
+        }
+      ]
+    },
+    {
+      "id": "619ebcf7-58d6-407c-a986-f6f886738f41",
+      "name": "AU02_OPEN_SITE_2323_AND_CHECK_STATISTICS",
+      "commands": [
+        {
+          "id": "a7935b7d-6d18-45a5-aedb-88d52bc84f10",
+          "comment": "В уже авторизованной сессии переходим в статистику существующей площадки 2323.",
+          "command": "open",
+          "target": "https://smi2.net/dashboard/earnings/site/54446",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d507db32-0754-4878-9303-65ec89ae372f",
+          "comment": "Открыта страница площадки.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//h1[contains(normalize-space(.),'Площадка') and contains(normalize-space(.),'2323')]",
+          "targets": [
+            [
+              "xpath=//h1[contains(normalize-space(.),'Площадка') and contains(normalize-space(.),'2323')]",
+              "xpath"
+            ]
+          ],
+          "value": "15000"
+        },
+        {
+          "id": "d56deafe-bcad-4886-a30e-fb1790119190",
+          "comment": "Проверяем основные данные площадки.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[normalize-space()='ID:']/following-sibling::*[normalize-space()='54446']",
+          "targets": [
+            [
+              "xpath=//*[normalize-space()='ID:']/following-sibling::*[normalize-space()='54446']",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "324d3436-3f14-4d10-b001-06dc6d2e48bd",
+          "comment": "Проверяем домен площадки.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//a[contains(@href,'ru.ru') and contains(normalize-space(.),'ru.ru')]",
+          "targets": [
+            [
+              "xpath=//a[contains(@href,'ru.ru') and contains(normalize-space(.),'ru.ru')]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "f20cdb80-738f-4352-849b-42217750858d",
+          "comment": "На странице есть ключевые метрики статистики.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[normalize-space()='Переходы']",
+          "targets": [
+            [
+              "xpath=//*[normalize-space()='Переходы']",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "61516d4e-18cf-4e02-808a-4ce593fd47fd",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[normalize-space()='Показы']",
+          "targets": [
+            [
+              "xpath=//*[normalize-space()='Показы']",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "08f403c0-a893-49c2-a259-c4a20c6d2359",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[normalize-space()='CTR']",
+          "targets": [
+            [
+              "xpath=//*[normalize-space()='CTR']",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "b9773d2d-d83a-4d8f-aeec-bf288e2e5788",
+          "comment": "Пользователь переключает период статистики на 7 дней.",
+          "command": "click",
+          "target": "xpath=//button[.//span[normalize-space()='7 дней']]",
+          "targets": [
+            [
+              "xpath=//button[.//span[normalize-space()='7 дней']]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "8cb2c3bb-f583-4ac5-b9fc-bbe281a53190",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c4847455-2dc7-46d8-a2e5-7da5545c2149",
+          "comment": "Кнопка 7 дней стала активной.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//button[contains(@class,'button-active')][.//span[normalize-space()='7 дней']]",
+          "targets": [
+            [
+              "xpath=//button[contains(@class,'button-active')][.//span[normalize-space()='7 дней']]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "a9474ec5-d8b2-4de0-8f0f-50929367e69c",
+      "name": "AU03_CREATE_SITE_REJECTS_INVALID_DOMAIN",
+      "commands": [
+        {
+          "id": "2c243534-e655-4e05-a3f3-3150f370252c",
+          "comment": "В авторизованной сессии открываем форму создания площадки.",
+          "command": "open",
+          "target": "https://smi2.net/dashboard/exchange/site/new",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cb6e6ae0-e46f-44e3-9123-26462985b5ec",
+          "comment": "Открылся экран условий добавления площадки.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[normalize-space()='Создание площадки']",
+          "targets": [
+            [
+              "xpath=//*[normalize-space()='Создание площадки']",
+              "xpath"
+            ]
+          ],
+          "value": "15000"
+        },
+        {
+          "id": "7875f353-6d28-4c22-a8ab-6f957bd3df21",
+          "comment": "Проходим окно условий перед заполнением формы.",
+          "command": "click",
+          "target": "xpath=//button[.//span[normalize-space()='Перейти к добавлению площадки']]",
+          "targets": [
+            [
+              "xpath=//button[.//span[normalize-space()='Перейти к добавлению площадки']]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "c8370fe2-27a8-48e4-81fa-908ba83da1db",
+          "comment": "После условий открылась форма создания.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//input[@name='title']",
+          "targets": [
+            [
+              "xpath=//input[@name='title']",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "d0ef9013-1a67-44ca-8b09-07f4ad2e232a",
+          "comment": "Вводим название площадки.",
+          "command": "type",
+          "target": "xpath=//input[@name='title']",
+          "targets": [
+            [
+              "xpath=//input[@name='title']",
+              "xpath"
+            ]
+          ],
+          "value": "invalid-domain-test"
+        },
+        {
+          "id": "10ff6cc8-7d3d-408b-a435-085787a69fd6",
+          "comment": "Вводим невалидный домен без зоны.",
+          "command": "type",
+          "target": "xpath=//input[@name='domain']",
+          "targets": [
+            [
+              "xpath=//input[@name='domain']",
+              "xpath"
+            ]
+          ],
+          "value": "asdfdsfdsf"
+        },
+        {
+          "id": "e45f3d54-06c2-4119-bb99-b42437d3f3f4",
+          "comment": "Вводим невалидную ссылку статистики.",
+          "command": "type",
+          "target": "xpath=//input[@name='statUrl']",
+          "targets": [
+            [
+              "xpath=//input[@name='statUrl']",
+              "xpath"
+            ]
+          ],
+          "value": "dsfafadsfa"
+        },
+        {
+          "id": "bd90fc60-83c4-4b9f-bc97-9c72b45c0447",
+          "comment": "Пробуем создать площадку с невалидным URL.",
+          "command": "click",
+          "target": "xpath=//button[.//span[normalize-space()='Создать площадку']]",
+          "targets": [
+            [
+              "xpath=//button[.//span[normalize-space()='Создать площадку']]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "15a9ec92-218c-4a4f-8100-23f8c9e45c71",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "96366a49-5604-4f3f-a5dc-0b9f7c252e3d",
+          "comment": "Форма остается открытой, а домен подсвечен как невалидный.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//input[@name='domain' and contains(@class,'ng-invalid')]",
+          "targets": [
+            [
+              "xpath=//input[@name='domain' and contains(@class,'ng-invalid')]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "8c8ea9f9-77f4-4018-a931-21b2259cb00e",
+      "name": "AU04_CREATE_SITE_SUCCESS",
+      "commands": [
+        {
+          "id": "b2e89953-ef29-4505-a8ad-07025ad7f639",
+          "comment": "В авторизованной сессии открываем форму создания площадки.",
+          "command": "open",
+          "target": "https://smi2.net/dashboard/exchange/site/new",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2f25a8d5-00e2-4a3b-91c8-a747d497d345",
+          "comment": "Открылся экран условий добавления площадки.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[normalize-space()='Создание площадки']",
+          "targets": [
+            [
+              "xpath=//*[normalize-space()='Создание площадки']",
+              "xpath"
+            ]
+          ],
+          "value": "15000"
+        },
+        {
+          "id": "40c149e0-e786-43f0-af2d-8a31343e6a2f",
+          "comment": "Проходим окно условий перед заполнением формы.",
+          "command": "click",
+          "target": "xpath=//button[.//span[normalize-space()='Перейти к добавлению площадки']]",
+          "targets": [
+            [
+              "xpath=//button[.//span[normalize-space()='Перейти к добавлению площадки']]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "a15dc04e-a98c-4803-82ba-7d50fbb4c1af",
+          "comment": "Ставим курсор в название. Во время следующей паузы введи имя площадки вручную.",
+          "command": "click",
+          "target": "xpath=//input[@name='title']",
+          "targets": [
+            [
+              "xpath=//input[@name='title']",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "1d625f22-f8bd-4d7a-bd4d-e67e7f1e1879",
+          "comment": "Ручная пауза: введи название площадки в сфокусированное поле.",
+          "command": "pause",
+          "target": "30000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c412220c-5684-4fd5-beca-ff90f9388538",
+          "comment": "Заполняем домен в корректном формате.",
+          "command": "type",
+          "target": "xpath=//input[@name='domain']",
+          "targets": [
+            [
+              "xpath=//input[@name='domain']",
+              "xpath"
+            ]
+          ],
+          "value": "selenium-lab3-20260416.ru"
+        },
+        {
+          "id": "b848ce1e-fe63-402b-b828-376a546898a8",
+          "comment": "Указываем ссылку на статистику в корректном URL-формате.",
+          "command": "type",
+          "target": "xpath=//input[@name='statUrl']",
+          "targets": [
+            [
+              "xpath=//input[@name='statUrl']",
+              "xpath"
+            ]
+          ],
+          "value": "https://metrika.yandex.ru/stat/?id=123456"
+        },
+        {
+          "id": "e4978d58-b696-4e30-aaeb-e1a0e828de3f",
+          "comment": "Создаем площадку.",
+          "command": "click",
+          "target": "xpath=//button[.//span[normalize-space()='Создать площадку']]",
+          "targets": [
+            [
+              "xpath=//button[.//span[normalize-space()='Создать площадку']]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "46e3279f-cc0e-4b74-805d-0730b9d67819",
+          "comment": "",
+          "command": "pause",
+          "target": "5000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3603fbaf-f306-4e72-8323-6c15071588a0",
+          "comment": "Сайт показывает успешное создание площадки.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[contains(normalize-space(.),'Площадка') and contains(normalize-space(.),'создана')]",
+          "targets": [
+            [
+              "xpath=//*[contains(normalize-space(.),'Площадка') and contains(normalize-space(.),'создана')]",
+              "xpath"
+            ]
+          ],
+          "value": "20000"
+        },
+        {
+          "id": "dc0d9941-35d5-4b1d-af29-318719ec0459",
+          "comment": "После создания доступен переход к созданной площадке.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//button[.//span[normalize-space()='Перейти к площадке']]",
+          "targets": [
+            [
+              "xpath=//button[.//span[normalize-space()='Перейти к площадке']]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "495281dc-cb59-4c2f-908f-9104007d5886",
+      "name": "UC06_OPEN_WAR_THEME_PAGE",
+      "commands": [
+        {
+          "id": "e416d39c-b211-4f70-a06a-dfa11c9b8e26",
+          "comment": "Гость открывает тематическую страницу военных новостей.",
+          "command": "open",
+          "target": "/tematiks/2",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dcafd518-2e9b-4b2c-af70-64ae42ac372c",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x768",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c10f9a95-5e37-4b91-9a65-6c9e23061e1f",
+          "command": "waitForElementVisible",
+          "target": "xpath=//h1[normalize-space()='ВОЕННЫЕ НОВОСТИ']",
+          "targets": [
+            [
+              "xpath=//h1[normalize-space()='ВОЕННЫЕ НОВОСТИ']",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "2fbd0baa-5920-4639-8e27-258f3517990b",
+          "comment": "На странице видна активная тематическая рубрика и блоки раздела.",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[normalize-space()='Война и мир']",
+          "targets": [
+            [
+              "xpath=//*[normalize-space()='Война и мир']",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "3b4b0137-e894-494c-8319-daae2a567f1d",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[normalize-space()='Видео дня']",
+          "targets": [
+            [
+              "xpath=//*[normalize-space()='Видео дня']",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "9274351f-9f2d-4241-9c20-4bfc5bc9e3c7",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[normalize-space()='Опрос']",
+          "targets": [
+            [
+              "xpath=//*[normalize-space()='Опрос']",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "d5bcf864-d4a7-47a5-8fe2-3a5f3bfcc5a1",
+          "comment": "В тематической странице доступна лента материалов.",
+          "command": "waitForElementVisible",
+          "target": "xpath=(//a[contains(@href,'/newdata/news')])[1]",
+          "targets": [
+            [
+              "xpath=(//a[contains(@href,'/newdata/news')])[1]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "72ef1875-1146-4ba2-b23c-13195212ebd9",
+      "name": "UC07_CHECK_WAR_THEME_TAGS",
+      "commands": [
+        {
+          "id": "c7a15116-ef3d-419b-936d-0b7e2b6db868",
+          "comment": "Гость открывает список доступных подтем в военной рубрике.",
+          "command": "open",
+          "target": "/tematiks/2",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a07bf32d-9099-432e-aa73-a9dc1c1620c7",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//h1[normalize-space()='ВОЕННЫЕ НОВОСТИ']",
+          "targets": [
+            [
+              "xpath=//h1[normalize-space()='ВОЕННЫЕ НОВОСТИ']",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "ead6af69-39d3-4eb4-8d38-0c981e6d0b9c",
+          "comment": "На странице есть набор популярных подтем.",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(normalize-space(.),'Иран')]",
+          "targets": [
+            [
+              "xpath=//*[contains(normalize-space(.),'Иран')]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "e46b5fa5-c253-4996-9a70-a263de65e167",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(normalize-space(.),'Украинский кризис')]",
+          "targets": [
+            [
+              "xpath=//*[contains(normalize-space(.),'Украинский кризис')]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "963cd960-5be6-4253-81c2-db7815f3df02",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(normalize-space(.),'БРИКС')]",
+          "targets": [
+            [
+              "xpath=//*[contains(normalize-space(.),'БРИКС')]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "2b6a9b73-c338-4acc-90c7-5ad3c5de113a",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(normalize-space(.),'Израиль')]",
+          "targets": [
+            [
+              "xpath=//*[contains(normalize-space(.),'Израиль')]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "f127af4c-7dd5-4e1e-b5f0-4c28eed91706",
+          "comment": "Подтемы расположены в блоке источников/тегов и доступны гостю.",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(normalize-space(.),'Источники')]",
+          "targets": [
+            [
+              "xpath=//*[contains(normalize-space(.),'Источники')]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "c30861a6-8f75-4707-bdca-9318f8ca70cf",
+      "name": "UC08_SWITCH_FROM_WAR_THEME_TO_SPORT",
+      "commands": [
+        {
+          "id": "454f7b75-8693-449b-82b1-f2dd7e45db4f",
+          "comment": "Гость переключается из военной тематики в другую рубрику верхнего меню.",
+          "command": "open",
+          "target": "/tematiks/2",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ba87ca2f-fb3b-429e-bce7-07438b7ab295",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//a[.//span[normalize-space()='Спорт'] or normalize-space()='Спорт']",
+          "targets": [
+            [
+              "xpath=//a[.//span[normalize-space()='Спорт'] or normalize-space()='Спорт']",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "dc7c8f8c-a531-4750-8d4c-8a8d4f21d822",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//a[.//span[normalize-space()='Спорт'] or normalize-space()='Спорт']",
+          "targets": [
+            [
+              "xpath=//a[.//span[normalize-space()='Спорт'] or normalize-space()='Спорт']",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "ceceb04a-8b8b-40e1-96a8-b3832e944311",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3bacd257-c083-49c2-bb46-d6b5f2532d29",
+          "comment": "После переключения активной стала рубрика Спорт.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//a[(.//span[normalize-space()='Спорт'] or normalize-space()='Спорт') and contains(@style,'background-color')]",
+          "targets": [
+            [
+              "xpath=//a[(.//span[normalize-space()='Спорт'] or normalize-space()='Спорт') and contains(@style,'background-color')]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "1bc425b7-a928-45fc-9fa4-18cb23340ee8",
+          "comment": "На новой тематической странице также отображается лента материалов.",
+          "command": "waitForElementVisible",
+          "target": "xpath=(//a[contains(@href,'/newdata/news')])[1]",
+          "targets": [
+            [
+              "xpath=(//a[contains(@href,'/newdata/news')])[1]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "b31253da-3c8c-47a6-898d-a29d68c463a3",
+      "name": "UC09_CHECK_APP_DOWNLOAD_LINKS_ON_WAR_THEME",
+      "commands": [
+        {
+          "id": "ab6bca95-86bd-40ef-95b7-a2020f5ed743",
+          "comment": "Гость открывает тематическую страницу и проверяет блок скачивания приложения.",
+          "command": "open",
+          "target": "/tematiks/2",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9081eafa-52a1-4c3a-aa18-2ead8c64e08b",
+          "comment": "На странице есть блок скачивания мобильного приложения СМИ2.",
+          "command": "waitForElementVisible",
+          "target": "xpath=//*[contains(normalize-space(.),'Скачайте мобильное приложение СМИ2')]",
+          "targets": [
+            [
+              "xpath=//*[contains(normalize-space(.),'Скачайте мобильное приложение СМИ2')]",
+              "xpath"
+            ]
+          ],
+          "value": "10000"
+        },
+        {
+          "id": "7c23dd93-a53a-4188-8b0c-39a2f66f4fa7",
+          "comment": "Пользователю доступна ссылка на App Store.",
+          "command": "assertElementPresent",
+          "target": "xpath=//a[contains(normalize-space(.),'App Store')]",
+          "targets": [
+            [
+              "xpath=//a[contains(normalize-space(.),'App Store')]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "bd41678f-abe0-474a-9ab8-2ed3be53ddd7",
+          "comment": "Пользователю доступна ссылка на Google Play.",
+          "command": "assertElementPresent",
+          "target": "xpath=//a[contains(normalize-space(.),'Google Play')]",
+          "targets": [
+            [
+              "xpath=//a[contains(normalize-space(.),'Google Play')]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "a4e402f0-1197-4c7d-8d38-f7cc537d5a03",
+          "comment": "Пользователю доступна ссылка на RuStore.",
+          "command": "assertElementPresent",
+          "target": "xpath=//a[contains(normalize-space(.),'RuStore')]",
+          "targets": [
+            [
+              "xpath=//a[contains(normalize-space(.),'RuStore')]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "61c92755-7b15-41a3-9afe-bfc97bfdc615",
+          "comment": "Пользователю доступна ссылка на AppGallery.",
+          "command": "assertElementPresent",
+          "target": "xpath=//a[contains(normalize-space(.),'AppGallery')]",
+          "targets": [
+            [
+              "xpath=//a[contains(normalize-space(.),'AppGallery')]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "6e992bea-745b-48df-a9bc-1ab32e906bbf",
+          "comment": "Все ссылки на магазины приложений ведут на внешний сервис редиректа.",
+          "command": "assertElementPresent",
+          "target": "xpath=//a[contains(normalize-space(.),'App Store') and contains(@href,'redirect.appmetrica.yandex.com')]",
+          "targets": [
+            [
+              "xpath=//a[contains(normalize-space(.),'App Store') and contains(@href,'redirect.appmetrica.yandex.com')]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "8c8cc6d5-09be-491d-a252-e5aa2e1ee0c1",
+          "comment": "Блок приложений содержит несколько платформ установки.",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(normalize-space(.),'Скачайте мобильное приложение СМИ2')]/following::a[contains(normalize-space(.),'AppGallery')][1]",
+          "targets": [
+            [
+              "xpath=//*[contains(normalize-space(.),'Скачайте мобильное приложение СМИ2')]/following::a[contains(normalize-space(.),'AppGallery')][1]",
+              "xpath"
+            ]
+          ],
+          "value": ""
+        }
+      ]
+    }
+  ]
+}
