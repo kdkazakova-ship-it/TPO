@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: lab1.task2.sorting.HeapSortHeapifyTest
+-------------------------------------------------------------------------------
+Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.678 s -- in lab1.task2.sorting.HeapSortHeapifyTest
