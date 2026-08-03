@@ -1,0 +1,4 @@
+kind,config,users,requests_per_min,samples,success,http_errors,http_error_pct,sla_violations,sla_violation_pct,avg_ms,median_ms,p90_ms,p95_ms,max_ms,throughput_rps,throughput_rpm,meets_500ms,file
+load,1,13,260,383,383,0,0.0,383,100.0,3875.6,4000.0,4903.8,5434.3,5890,3.222,193.3,False,results/load/config_1.jtl
+load,2,13,260,500,500,0,0.0,500,100.0,1106.3,961.0,1035.3,2648.6,4355,4.171,250.2,False,results/load/config_2.jtl
+load,3,13,260,526,526,0,0.0,526,100.0,556.1,552.0,567.5,589.2,662,4.388,263.3,False,results/load/config_3.jtl
